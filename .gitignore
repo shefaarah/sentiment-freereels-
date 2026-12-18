@@ -1,0 +1,7 @@
+saved_xlmr_sentiment/
+saved_xlmr_sentiment.zip
+xlmr_results/
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
