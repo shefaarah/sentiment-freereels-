@@ -79,6 +79,8 @@ st.title("Dashboard Visualisasi")
 
 
 df = st.session_state.get("hasil_batch")
+if df is None:
+    df = st.session_state.get("df_hasil_batch")
 
 if df is None:
     st.info("Belum ada hasil, jalankan prediksi di halaman Batch Prediction terlebih dahulu.")
