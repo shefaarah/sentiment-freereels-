@@ -5,7 +5,8 @@ import pandas as pd
 import streamlit as st
 from wordcloud import STOPWORDS, WordCloud
 
-
+# Kata umum yang tidak perlu muncul di WordCloud.
+# "tidak", "kurang", dll. sengaja tidak dibuang karena memengaruhi makna.
 STOPWORDS_ID = set("""
 yang dan di ke dari ini itu untuk dengan pada ada adalah atau juga saya aku
 kami kita dia mereka nya sih deh dong nih kok ya yg dgn utk aja saja sudah udah
@@ -34,16 +35,6 @@ def tebak_kolom(kolom, kandidat, cadangan):
             if kata in str(nama).lower():
                 return i
     return cadangan
-
-
-def baca_file(file):
-    if file.name.lower().endswith(".xlsx"):
-        return pd.read_excel(file)
-    try:
-        return pd.read_csv(file, sep=None, engine="python", encoding="utf-8-sig")
-    except UnicodeDecodeError:
-        file.seek(0)
-        return pd.read_csv(file, sep=None, engine="python", encoding="latin-1")
 
 
 def bersihkan(seri):
@@ -86,17 +77,14 @@ def tampilkan_wordcloud(seri, warna):
 
 st.title("Dashboard Visualisasi")
 
-file = st.file_uploader("Unggah file hasil Batch Prediction", type=["csv", "xlsx"])
-if file is not None:
-    df = baca_file(file)
-else:
-    df = st.session_state.get("hasil_batch")
+
+df = st.session_state.get("hasil_batch")
 
 if df is None:
-    st.info("Unggah file CSV atau Excel untuk melihat ringkasan.")
+    st.info("Belum ada hasil, jalankan prediksi di halaman Batch Prediction terlebih dahulu.")
     st.stop()
 if df.empty:
-    st.warning("File tidak berisi data.")
+    st.warning("Hasil prediksi tidak berisi data.")
     st.stop()
 
 kolom = list(df.columns)
@@ -130,7 +118,7 @@ for i, (tempat, nama) in enumerate(zip(st.columns(2), ["Positif", "Negatif"])):
         if nama in pilihan:
             target = nama
         else:
-           
+            # Untuk label berupa angka (0/1), pengguna memilih sendiri
             target = st.selectbox(f"Label untuk ulasan {nama.lower()}", pilihan,
                                   index=min(i, len(pilihan) - 1))
         st.markdown(f"**Ulasan {nama.lower()}**")
