@@ -88,7 +88,7 @@ fig.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
-st.subheader("Kata yang paling sering muncul")
+st.subheader("MOST FREQUENT WORDS")
 pilihan = list(jumlah.index)
 st.columns(2)
 for nama, tempat in zip(["Positif", "Negatif"], st.columns(2)):
