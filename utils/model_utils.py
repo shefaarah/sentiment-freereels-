@@ -2,11 +2,12 @@ import streamlit as st
 import torch
 import torch.nn.functional as F
 import pandas as pd
+from pathlib import Path
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 @st.cache_resource
 def load_model():
-    model_path = "./saved_xlmr_sentiment"
+    model_path = Path(__file__).resolve().parent.parent / "saved_xlmr_sentiment"
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
     model.eval()
