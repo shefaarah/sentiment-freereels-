@@ -1,21 +1,20 @@
 import streamlit as st
 
 from utils.model_utils import load_model, predict_texts
+from utils.ui_theme import apply_academic_theme, render_page_header
 
 
 st.set_page_config(page_title="Single Comment Analysis", page_icon="💬", layout="wide")
-st.markdown("""
-<style>
-[data-testid="stSidebar"] {display: none;}
-[data-testid="collapsedControl"] {display: none;}
-</style>
-""", unsafe_allow_html=True)
+apply_academic_theme()
 
 if st.button("← Back to Home"):
     st.switch_page("app.py")
 
-st.title("💬 Single Comment Analysis")
-st.write("Masukkan satu komentar untuk mendapatkan prediksi sentimen dan confidence score.")
+render_page_header(
+    "Academic Sentiment Analysis",
+    "Single Comment Analysis",
+    "Enter a comment to obtain a sentiment prediction and confidence score.",
+)
 
 komentar = st.text_area("Komentar", placeholder="Contoh: Aplikasinya bagus, streaming-nya lancar!", height=140)
 
@@ -24,7 +23,7 @@ if st.button("🔍 Analyze Sentiment", type="primary"):
         st.warning("Masukkan komentar terlebih dahulu.")
     else:
         try:
-            with st.spinner("Memuat model dan menganalisis komentar..."):
+            with st.spinner(""):
                 probabilities = predict_texts([komentar])[0]
                 _, model = load_model()
 

@@ -2,21 +2,20 @@ import pandas as pd
 import streamlit as st
 
 from utils.model_utils import load_model, predict_texts
+from utils.ui_theme import apply_academic_theme, render_page_header
 
 
 st.set_page_config(page_title="Upload File - Batch Prediction", page_icon="📂", layout="wide")
-st.markdown("""
-<style>
-[data-testid="stSidebar"] {display: none;}
-[data-testid="collapsedControl"] {display: none;}
-</style>
-""", unsafe_allow_html=True)
+apply_academic_theme()
 
 if st.button("← Back to Home"):
     st.switch_page("app.py")
 
-st.title("📂 Batch Prediction")
-st.write("Unggah file CSV atau Excel untuk menganalisis sentimen beberapa ulasan.")
+render_page_header(
+    "Academic Sentiment Analysis",
+    "Batch Prediction",
+    "Upload a CSV or Excel file to analyze multiple application reviews.",
+)
 
 
 def prediksi_sentimen_batch(list_teks):
@@ -46,7 +45,7 @@ if uploaded_file is not None:
 
         kolom_teks = st.selectbox("Pilih kolom teks/ulasan", options=df.columns)
         if st.button("🚀 Mulai Analisis Sentimen", type="primary"):
-            with st.spinner("Sedang menganalisis dengan XLM-RoBERTa..."):
+            with st.spinner(""):
                 list_ulasan = df[kolom_teks].fillna("").tolist()
                 labels, scores = prediksi_sentimen_batch(list_ulasan)
                 df_hasil = df.copy()
