@@ -1,30 +1,31 @@
-import streamlit as st
 from pathlib import Path
 
+import streamlit as st
+
+from utils.ui_theme import apply_academic_theme, render_page_header
+
+
 st.set_page_config(page_title="Analisis Sentimen FreeReels", page_icon="🎬", layout="wide")
+apply_academic_theme()
 
-st.markdown("""
-<style>
-[data-testid="stSidebar"] {display: none;}
-[data-testid="collapsedControl"] {display: none;}
-</style>
-""", unsafe_allow_html=True)
-
-st.title("🎬 Sistem Analisis Sentimen Ulasan FreeReels")
-st.write("Aplikasi analisis sentimen ulasan aplikasi FreeReels menggunakan model **XLM-RoBERTa**.")
+render_page_header(
+    "Academic Sentiment Analysis System",
+    "FreeReels Sentiment Analysis",
+    "Model-based analysis of FreeReels application reviews using XLM-RoBERTa.",
+)
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Model", "XLM-RoBERTa Base")
 c2.metric("Test Set", "100 ulasan")
 c3.metric("Akurasi Test Set", "91%")
 
-st.subheader("Menu")
+st.subheader("Analysis Workspace")
 menu1, menu2 = st.columns(2)
 with menu1:
-    if st.button("💬 Single Comment Analysis", use_container_width=True):
+    if st.button("Single Comment Analysis", use_container_width=True):
         st.switch_page("pages/1_Prediksi_Tunggal.py")
 with menu2:
-    if st.button("📂 Upload File", use_container_width=True):
+    if st.button("Upload File / Batch Analysis", use_container_width=True):
         st.switch_page("pages/2_Batch_Prediction.py")
 
 st.divider()

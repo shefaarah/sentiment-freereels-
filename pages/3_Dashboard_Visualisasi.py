@@ -5,19 +5,20 @@ import pandas as pd
 import streamlit as st
 from wordcloud import STOPWORDS, WordCloud
 
+from utils.ui_theme import apply_academic_theme, render_page_header
+
 
 st.set_page_config(page_title="Dashboard Visualisasi", page_icon="📊", layout="wide")
-st.markdown("""
-<style>
-[data-testid="stSidebar"] {display: none;}
-[data-testid="collapsedControl"] {display: none;}
-</style>
-""", unsafe_allow_html=True)
+apply_academic_theme()
 
 if st.button("← Back to Batch Prediction"):
     st.switch_page("pages/2_Batch_Prediction.py")
 
-st.title("📊 Dashboard Visualisasi")
+render_page_header(
+    "Academic Sentiment Analysis",
+    "Visualization Dashboard",
+    "Explore sentiment distribution and frequently occurring terms.",
+)
 
 STOPWORDS_ID = set("""
 yang dan di ke dari ini itu untuk dengan pada ada adalah atau juga saya aku
@@ -58,11 +59,8 @@ if df.empty:
 
 kolom = list(df.columns)
 kolom_teks_batch = st.session_state.get("kolom_teks_batch")
-default_teks = kolom.index(kolom_teks_batch) if kolom_teks_batch in kolom else 0
-kiri, kanan = st.columns(2)
-kol_teks = kiri.selectbox("Kolom ulasan", kolom, index=default_teks)
-default_label = kolom.index("Prediksi_Sentimen") if "Prediksi_Sentimen" in kolom else len(kolom) - 1
-kol_label = kanan.selectbox("Kolom sentimen", kolom, index=default_label)
+kol_teks = kolom_teks_batch if kolom_teks_batch in kolom else kolom[0]
+kol_label = "Prediksi_Sentimen" if "Prediksi_Sentimen" in kolom else kolom[-1]
 
 data = df.dropna(subset=[kol_label])
 label = data[kol_label].map(rapikan_label)
@@ -88,7 +86,7 @@ fig.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
-st.subheader("Kata yang paling sering muncul")
+st.subheader("MOST FREQUENT WORDS")
 pilihan = list(jumlah.index)
 st.columns(2)
 for nama, tempat in zip(["Positif", "Negatif"], st.columns(2)):
