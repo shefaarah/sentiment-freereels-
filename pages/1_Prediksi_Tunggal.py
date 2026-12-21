@@ -1,49 +1,60 @@
 import streamlit as st
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+from utils.model_utils import load_model, predict_texts
 
 
-MODEL_PATH = "model"
+st.set_page_config(
+    page_title="Prediksi Sentimen Tunggal - FreeReels",
+    page_icon="💬",
+    layout="wide",
+)
 
+st.title("💬 Prediksi Sentimen Tunggal")
+st.write(
+    "Masukkan satu komentar untuk mendapatkan prediksi sentimen dan "
+    "confidence score dari model XLM-RoBERTa."
+)
 
-NAMA_LABEL = {"LABEL_0": "Negatif", "LABEL_1": "Positif"}
+komentar = st.text_area(
+    "Komentar",
+    placeholder="Contoh: Aplikasinya bagus, streaming-nya lancar!",
+    height=140,
+)
 
+prediksi_button = st.button("🔍 Analisis Sentimen", type="primary")
 
-@st.cache_resource
-def muat_model():
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
-    model.eval()
-    return tokenizer, model
+if prediksi_button:
+    if not komentar.strip():
+        st.warning("Masukkan komentar terlebih dahulu.")
+    else:
+        try:
+            with st.spinner("Memuat model dan menganalisis komentar..."):
+                probabilities = predict_texts([komentar])[0]
+                _, model = load_model()
 
+            best_index = int(probabilities.argmax())
+            labels = [
+                str(model.config.id2label[index])
+                for index in range(len(probabilities))
+            ]
+            predicted_label = labels[best_index]
+            confidence = float(probabilities[best_index])
 
-def prediksi(teks):
-    tokenizer, model = muat_model()
-    inputs = tokenizer(teks, return_tensors="pt", truncation=True, max_length=128)
-    with torch.no_grad():
-        outputs = model(**inputs)
-    probs = torch.softmax(outputs.logits, dim=-1)[0].tolist()
-    labels = [model.config.id2label[i] for i in range(len(probs))]
-    return {NAMA_LABEL.get(l, l): p for l, p in zip(labels, probs)}
+            st.divider()
+            if predicted_label.lower() == "positif":
+                st.success(f"Hasil: **{predicted_label}**")
+            elif predicted_label.lower() == "negatif":
+                st.error(f"Hasil: **{predicted_label}**")
+            else:
+                st.info(f"Hasil: **{predicted_label}**")
 
+            st.metric("Confidence Score", f"{confidence:.2%}")
 
-st.title("Prediksi Tunggal")
+            st.subheader("Distribusi Probabilitas")
+            for label, probability in zip(labels, probabilities):
+                probability = float(probability)
+                st.write(f"{label}: {probability:.2%}")
+                st.progress(min(max(probability, 0.0), 1.0))
 
-teks = st.text_area("Tulis satu ulasan")
-
-if st.button("Analisis"):
-    if not teks.strip():
-        st.warning("Isi ulasan terlebih dahulu.")
-        st.stop()
-    try:
-        with st.spinner("Memproses..."):
-            hasil = prediksi(teks)
-    except OSError as e:
-        st.error(f"Model tidak bisa dimuat. Periksa MODEL_PATH. Detail: {e}")
-        st.stop()
-
-    terbaik = max(hasil, key=hasil.get)
-    st.subheader(f"Sentimen: {terbaik}")
-    for label, p in hasil.items():
-        st.write(f"{label}: {p:.1%}")
-        st.progress(p)
+        except Exception as exc:
+            st.error(f"Prediksi gagal dijalankan: {exc}")
