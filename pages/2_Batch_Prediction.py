@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
-import io
+
+from utils.model_utils import load_model, predict_texts
 
 # Konfigurasi halaman
 st.set_page_config(page_title="Batch Prediction - FreeReels", page_icon="📂", layout="wide")
@@ -8,37 +9,21 @@ st.set_page_config(page_title="Batch Prediction - FreeReels", page_icon="📂", 
 st.title("📂 Batch Prediction (Analisis Massal)")
 st.write("Unggah file **CSV** atau **Excel (.xlsx / .xls)** berisi kumpulan ulasan untuk dianalisis sentimennya secara otomatis menggunakan model **XLM-RoBERTa**.")
 
-# ---------------------------------------------------------
-# 1. FUNGSI MODEL (Ganti bagian ini dengan model asli Anda)
-# ---------------------------------------------------------
-@st.cache_resource
-def load_model():
-    # Contoh:
-    # from transformers import pipeline
-    # return pipeline("sentiment-analysis", model="path/ke/model_xlm_roberta_anda")
-    return None
-
 def prediksi_sentimen_batch(list_teks):
-    """
-    Fungsi dummy untuk simulasi prediksi.
-    Ganti logika di dalam fungsi ini dengan inferensi model XLM-RoBERTa Anda.
-    """
+    probabilities = predict_texts(list_teks)
+    _, model = load_model()
+    labels = [
+        str(model.config.id2label[index])
+        for index in range(len(model.config.id2label))
+    ]
     hasil_label = []
     hasil_score = []
-    
-    for teks in list_teks:
-        teks_str = str(teks).lower()
-        # Simulasi sederhana (Hapus & ganti dengan output model asli)
-        if any(kata in teks_str for kata in ["bagus", "seru", "mantap", "keren", "suka", "terbaik"]):
-            hasil_label.append("Positif")
-            hasil_score.append(0.95)
-        elif any(kata in teks_str for kata in ["jelek", "iklan", "error", "lemot", "kecewa", "buruk"]):
-            hasil_label.append("Negatif")
-            hasil_score.append(0.91)
-        else:
-            hasil_label.append("Netral")
-            hasil_score.append(0.75)
-            
+
+    for row in probabilities:
+        best_index = int(row.argmax())
+        hasil_label.append(labels[best_index])
+        hasil_score.append(float(row[best_index]))
+
     return hasil_label, hasil_score
 
 # ---------------------------------------------------------
@@ -86,6 +71,7 @@ if uploaded_file is not None:
                 
                 # Simpan ke session_state agar bisa dipakai langsung oleh halaman '3. Dashboard Visualisasi'
                 st.session_state["df_hasil_batch"] = df_hasil
+                st.session_state["hasil_batch"] = df_hasil
                 st.session_state["kolom_teks_batch"] = kolom_teks
                 
             st.success("✅ Analisis sentimen selesai!")

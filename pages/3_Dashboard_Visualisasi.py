@@ -79,6 +79,8 @@ st.title("Dashboard Visualisasi")
 
 
 df = st.session_state.get("hasil_batch")
+if df is None:
+    df = st.session_state.get("df_hasil_batch")
 
 if df is None:
     st.info("Belum ada hasil, jalankan prediksi di halaman Batch Prediction terlebih dahulu.")
@@ -89,19 +91,28 @@ if df.empty:
 
 kolom = list(df.columns)
 kiri, kanan = st.columns(2)
+kolom_teks_batch = st.session_state.get("kolom_teks_batch")
+if kolom_teks_batch in kolom:
+    default_teks = kolom.index(kolom_teks_batch)
+else:
+    default_teks = tebak_kolom(kolom, ["ulasan", "review", "komentar", "text", "teks"], 0)
 kol_teks = kiri.selectbox(
     "Kolom ulasan", kolom,
-    index=tebak_kolom(kolom, ["ulasan", "review", "komentar", "text", "teks"], 0))
+    index=default_teks)
+default_label = kolom.index("Prediksi_Sentimen") if "Prediksi_Sentimen" in kolom else tebak_kolom(
+    kolom,
+    ["sentimen", "sentiment", "prediksi", "predict", "label"],
+    len(kolom) - 1,
+)
 kol_label = kanan.selectbox(
     "Kolom sentimen", kolom,
-    index=tebak_kolom(kolom, ["sentimen", "sentiment", "prediksi", "predict", "label"],
-                      len(kolom) - 1))
+    index=default_label)
 
 data = df.dropna(subset=[kol_label])
 label = data[kol_label].map(rapikan_label)
 jumlah = label.value_counts()
 
-if jumlah.empty or len(jumlah) > 10:
+if jumlah.empty:
     st.warning("Kolom sentimen sepertinya belum tepat. Pilih kolom yang berisi label.")
     st.stop()
 
