@@ -5,7 +5,7 @@ import streamlit as st
 from utils.ui_theme import apply_academic_theme, render_page_header
 
 
-st.set_page_config(page_title="Analisis Sentimen FreeReels", page_icon="🎬", layout="wide")
+st.set_page_config(page_title="FreeReels Sentiment Analysis", page_icon="🎬", layout="wide")
 apply_academic_theme()
 
 render_page_header(
@@ -16,8 +16,8 @@ render_page_header(
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Model", "XLM-RoBERTa Base")
-c2.metric("Test Set", "100 ulasan")
-c3.metric("Akurasi Test Set", "91%")
+c2.metric("Test Set", "100 reviews")
+c3.metric("Test Set Accuracy", "91%")
 
 st.subheader("Analysis Workspace")
 menu1, menu2 = st.columns(2)
@@ -29,49 +29,49 @@ with menu2:
         st.switch_page("pages/2_Batch_Prediction.py")
 
 st.divider()
-st.subheader("Ringkasan Pemodelan XLM-RoBERTa")
+st.subheader("XLM-RoBERTa Modeling Summary")
 
-with st.expander("Metode dan konfigurasi pelatihan", expanded=True):
+with st.expander("Training Method and Configuration", expanded=True):
     left, right = st.columns(2)
     with left:
         st.markdown("""
         **Model**
         - Base: `xlm-roberta-base`
-        - Tugas: klasifikasi sentimen dua kelas
-        - Label: `Negatif` dan `Positif`
+        - Task: two-class sentiment classification
+        - Labels: `Negative` and `Positive`
 
-        **Pra-pemrosesan**
-        - Tokenisasi dengan tokenizer XLM-RoBERTa
-        - Padding dan truncation
-        - Maksimum 128 token
+        **Preprocessing**
+        - Tokenization with the XLM-RoBERTa tokenizer
+        - Padding and truncation
+        - Maximum 128 tokens
         """)
     with right:
         st.markdown("""
-        **Konfigurasi pelatihan**
+        **Training Configuration**
         - Learning rate: `2e-5`
-        - Batch train/evaluasi: 16
+        - Train/evaluation batch: 16
         - Epoch: 4
         - Weight decay: 0.01
-        - Model terbaik dipilih berdasarkan weighted F1
+        - Best model selected using weighted F1
 
-        **Pembagian data pada notebook**
+        **Notebook data split**
         - Train: 800
         - Validation: 100
         - Test: 100
         """)
 
-st.subheader("Hasil Evaluasi pada Test Set")
+st.subheader("Test Set Evaluation Results")
 metric1, metric2, metric3, metric4 = st.columns(4)
-metric1.metric("Akurasi", "91%")
+metric1.metric("Accuracy", "91%")
 metric2.metric("Macro F1", "91%")
 metric3.metric("Weighted F1", "91%")
-metric4.metric("Jumlah Data Uji", "100")
+metric4.metric("Test Data Count", "100")
 
 st.markdown("""
-| Sentimen | Precision | Recall | F1-score | Support |
+| Sentiment | Precision | Recall | F1-score | Support |
 |---|---:|---:|---:|---:|
-| Negatif | 0.86 | 0.98 | 0.92 | 50 |
-| Positif | 0.98 | 0.84 | 0.90 | 50 |
+| Negative | 0.86 | 0.98 | 0.92 | 50 |
+| Positive | 0.98 | 0.84 | 0.90 | 50 |
 """)
 
 matrix_col, explanation_col = st.columns([1.15, 1])
@@ -81,19 +81,19 @@ with matrix_col:
     if confusion_matrix_path.exists():
         st.image(str(confusion_matrix_path), caption="Confusion Matrix XLM-RoBERTa pada Test Set")
     else:
-        st.warning("Gambar confusion matrix notebook tidak ditemukan.")
+        st.warning("The notebook confusion matrix image was not found.")
 
 with explanation_col:
-    st.markdown("### Cara Membaca Matrix")
+    st.markdown("### How to Read the Matrix")
     st.markdown("""
-    - **49** ulasan aktual Negatif diprediksi Negatif (True Negative).
-    - **1** ulasan aktual Negatif diprediksi Positif (False Positive).
-    - **42** ulasan aktual Positif diprediksi Positif (True Positive).
-    - **8** ulasan aktual Positif diprediksi Negatif (False Negative).
+    - **49** actual Negative reviews were predicted as Negative (True Negative).
+    - **1** actual Negative review was predicted as Positive (False Positive).
+    - **42** actual Positive reviews were predicted as Positive (True Positive).
+    - **8** actual Positive reviews were predicted as Negative (False Negative).
 
-    Model sangat baik dalam mengenali ulasan Negatif (**recall 98%**) dan
-    memiliki precision tinggi untuk ulasan Positif (**98%**). Namun, 8 dari
-    50 ulasan Positif masih salah diklasifikasikan sebagai Negatif. Dengan
-    akurasi test set sebesar **91%**, model cukup baik untuk klasifikasi awal,
-    tetapi performa dapat ditingkatkan, khususnya pada recall untuk sentimen Positif.
+    The model performs very well at recognizing Negative reviews (**98% recall**) and
+    has high precision for Positive reviews (**98%**). However, 8 of
+    50 Positive reviews are misclassified as Negative. With
+    91% test-set accuracy, the model is quite good for initial classification,
+    but performance can be improved, especially for Positive sentiment recall.
     """)
