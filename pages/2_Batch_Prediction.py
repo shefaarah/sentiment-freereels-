@@ -26,53 +26,60 @@ def prediksi_sentimen_batch(list_teks):
     hasil_score = []
     for row in probabilities:
         best_index = int(row.argmax())
-        hasil_label.append(labels[best_index])
+        raw_label = labels[best_index].lower()
+        hasil_label.append("Negative" if raw_label in {"negatif", "negative"} else "Positive" if raw_label in {"positif", "positive"} else labels[best_index])
         hasil_score.append(float(row[best_index]))
     return hasil_label, hasil_score
 
 
 uploaded_file = st.file_uploader(
-    "Pilih file dataset ulasan",
+    "Choose the review dataset file",
     type=["csv", "xlsx", "xls"],
 )
 
 if uploaded_file is not None:
     try:
         df = pd.read_csv(uploaded_file) if uploaded_file.name.lower().endswith(".csv") else pd.read_excel(uploaded_file)
-        st.success(f"File **{uploaded_file.name}** berhasil diunggah ({len(df)} baris).")
-        with st.expander("Lihat Pratinjau Data"):
+        st.success(f"File **{uploaded_file.name}** uploaded successfully ({len(df)} rows).")
+        with st.expander("View Data Preview"):
             st.dataframe(df.head(10), use_container_width=True)
 
-        kolom_teks = st.selectbox("Pilih kolom teks/ulasan", options=df.columns)
-        if st.button("🚀 Mulai Analisis Sentimen", type="primary"):
-            with st.spinner(""):
+        kolom_teks = st.selectbox("Choose the review text column", options=df.columns)
+        if st.button("🚀 Start Sentiment Analysis", type="primary"):
+            loading_placeholder = st.empty()
+            loading_placeholder.markdown(
+                '<div class="analysis-loading">Loading... The system is processing the sentiment analysis.</div>',
+                unsafe_allow_html=True,
+            )
+            with st.spinner("Sit still and just wait..."):
                 list_ulasan = df[kolom_teks].fillna("").tolist()
                 labels, scores = prediksi_sentimen_batch(list_ulasan)
                 df_hasil = df.copy()
-                df_hasil["Prediksi_Sentimen"] = labels
+                df_hasil["Predicted_Sentiment"] = labels
                 df_hasil["Confidence_Score"] = scores
                 st.session_state["df_hasil_batch"] = df_hasil
                 st.session_state["hasil_batch"] = df_hasil
                 st.session_state["kolom_teks_batch"] = kolom_teks
-            st.success("✅ Analisis sentimen selesai!")
+            loading_placeholder.empty()
+            st.success("Sentiment analysis completed!")
     except Exception as exc:
-        st.error(f"Terjadi kesalahan: {exc}")
+        st.error(f"An error occurred: {exc}")
 
 if "df_hasil_batch" in st.session_state:
     df_hasil = st.session_state["df_hasil_batch"]
     st.divider()
-    st.subheader("📊 Pratinjau Hasil Prediksi")
-    hitung_sentimen = df_hasil["Prediksi_Sentimen"].value_counts()
+    st.subheader("📊 Prediction Results Preview")
+    hitung_sentimen = df_hasil["Predicted_Sentiment"].value_counts()
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Total", len(df_hasil))
-    c2.metric("Positif", hitung_sentimen.get("Positif", 0))
-    c3.metric("Netral", hitung_sentimen.get("Netral", 0))
-    c4.metric("Negatif", hitung_sentimen.get("Negatif", 0))
+    c2.metric("Positive", hitung_sentimen.get("Positive", hitung_sentimen.get("Positif", 0)))
+    c3.metric("Neutral", hitung_sentimen.get("Neutral", hitung_sentimen.get("Netral", 0)))
+    c4.metric("Negative", hitung_sentimen.get("Negative", hitung_sentimen.get("Negatif", 0)))
     st.dataframe(df_hasil.head(50), use_container_width=True)
 
     csv_data = df_hasil.to_csv(index=False).encode("utf-8")
     st.download_button(
-        "📥 Download Hasil (CSV)",
+        "📥 Download Results (CSV)", type="primary", use_container_width=True,
         data=csv_data,
         file_name="hasil_prediksi_sentimen_freereels.csv",
         mime="text/csv",

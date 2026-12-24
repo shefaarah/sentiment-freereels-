@@ -74,22 +74,51 @@ p, li, td, th, label { color: var(--ink); }
 }
 [data-testid="stMarkdownContainer"] td { border: 1px solid #ded6d4; }
 
-.stButton > button {
+/* Keep text in the dark batch dataframe legible. */
+[data-testid="stDataFrame"],
+[data-testid="stDataFrame"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stDataFrame"] svg {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+[data-testid="stButton"] button {
     min-height: 3.1rem;
-    border: 1px solid var(--burgundy);
+    border: 1px solid var(--burgundy) !important;
     border-radius: 4px;
-    background: var(--paper);
-    color: var(--burgundy-dark);
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    -webkit-text-fill-color: var(--ink) !important;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.02rem;
     font-weight: 700;
     letter-spacing: 0.01em;
     box-shadow: 0 3px 10px rgba(77,17,29,0.08);
 }
-.stButton > button:hover {
-    border-color: var(--burgundy-dark);
-    background: var(--burgundy);
-    color: white;
+[data-testid="stButton"] button *,
+[data-testid="stButton"] button p,
+[data-testid="stButton"] button span {
+    color: var(--ink) !important;
+    -webkit-text-fill-color: var(--ink) !important;
+}
+[data-testid="stButton"] button:hover,
+[data-testid="stButton"] button:active,
+[data-testid="stButton"] button:focus,
+[data-testid="stButton"] button:focus-visible {
+    border-color: var(--burgundy-dark) !important;
+    background: var(--burgundy) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stButton"] button:hover *,
+[data-testid="stButton"] button:active *,
+[data-testid="stButton"] button:focus *,
+[data-testid="stButton"] button:focus-visible * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
 
 [data-testid="stExpander"] {
@@ -118,6 +147,118 @@ hr {
     background: var(--paper);
     border: 1px dashed var(--burgundy);
 }
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"],
+[data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"] {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] *,
+[data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]:hover {
+    background: var(--paper) !important;
+    border-color: var(--burgundy) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"]:hover *,
+[data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]:hover * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] p {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Success notifications should use the academic palette, not green alerts. */
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+[data-testid="stAlertContentSuccess"],
+[data-testid="stAlertContentSuccess"] * {
+    color: var(--burgundy) !important;
+    -webkit-text-fill-color: var(--burgundy) !important;
+}
+[data-testid="stAlertContentSuccess"] svg {
+    color: var(--burgundy) !important;
+}
+
+/* Primary batch action: burgundy by default, white with black text on hover. */
+[data-testid="stButton"] [data-testid="stBaseButton-primary"] {
+    background: var(--burgundy) !important;
+    border-color: var(--burgundy) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stButton"] [data-testid="stBaseButton-primary"] *,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"] p,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"] span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:hover,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:active,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:focus {
+    background: var(--paper) !important;
+    border-color: var(--burgundy) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:hover *,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:active *,
+[data-testid="stButton"] [data-testid="stBaseButton-primary"]:focus * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Match download actions to the burgundy primary visualization button. */
+[data-testid="stDownloadButton"] button {
+    background: var(--burgundy) !important;
+    border-color: var(--burgundy) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stDownloadButton"] button *,
+[data-testid="stDownloadButton"] button p,
+[data-testid="stDownloadButton"] button span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stDownloadButton"] button svg {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+[data-testid="stDownloadButton"] button:hover,
+[data-testid="stDownloadButton"] button:active,
+[data-testid="stDownloadButton"] button:focus {
+    background: var(--paper) !important;
+    border-color: var(--burgundy) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+[data-testid="stDownloadButton"] button:hover *,
+[data-testid="stDownloadButton"] button:active *,
+[data-testid="stDownloadButton"] button:focus * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+[data-testid="stDownloadButton"] button:hover svg,
+[data-testid="stDownloadButton"] button:active svg,
+[data-testid="stDownloadButton"] button:focus svg {
+    fill: #000000 !important;
+    stroke: #000000 !important;
+}
 
 /* Keep text entered in dark form fields legible and remove browser spellcheck
    markings that can obscure the academic burgundy styling. */
@@ -132,19 +273,81 @@ hr {
     -webkit-text-fill-color: rgba(255,255,255,0.72);
 }
 
-/* Streamlit status/spinner: retain the rotating icon, hide status text. */
-[data-testid="stStatusWidget"] [data-testid="stMarkdownContainer"] {
-    display: none !important;
-}
-[data-testid="stStatusWidget"] {
-    font-size: 0 !important;
-}
+/* Keep processing feedback visible while a prediction is running. */
 [data-testid="stStatusWidget"] svg {
     width: 1.35rem;
     height: 1.35rem;
 }
-[data-testid="stSpinner"] > div:last-child {
-    display: none !important;
+
+.sentiment-result {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 1rem 0;
+    padding: 0.8rem 1rem;
+    border-left: 6px solid #746d73;
+    background: var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(77,17,29,0.08);
+}
+.sentiment-result.negative { border-left-color: #c62828; }
+.sentiment-result.positive { border-left-color: #238b45; }
+.sentiment-result-label {
+    color: var(--ink);
+    font-weight: 700;
+}
+.sentiment-result-symbol {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.sentiment-result.negative .sentiment-result-symbol { color: #c62828; }
+.sentiment-result.positive .sentiment-result-symbol { color: #238b45; }
+
+.probability-row {
+    margin: 0.65rem 0 1.15rem;
+}
+.probability-label {
+    margin-bottom: 0.35rem;
+}
+.probability-track {
+    width: 100%;
+    height: 0.78rem;
+    overflow: hidden;
+    background: #ded8d5;
+    border-radius: 999px;
+}
+.probability-fill {
+    height: 100%;
+    min-width: 0.22rem;
+    border-radius: 999px;
+}
+.probability-fill.negative { background: #c62828; }
+.probability-fill.positive { background: #238b45; }
+.probability-fill.neutral { background: #746d73; }
+
+.confidence-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d8cecb;
+    border-radius: 4px;
+    background: var(--paper);
+}
+.confidence-score strong {
+    color: var(--burgundy-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+}
+
+.analysis-loading {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-style: italic;
 }
 
 .academic-kicker {
