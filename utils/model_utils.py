@@ -2,12 +2,11 @@ import streamlit as st
 import torch
 import torch.nn.functional as F
 import pandas as pd
-from pathlib import Path
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 @st.cache_resource(show_spinner=False)
 def load_model():
-    model_path = Path(__file__).resolve().parent.parent / "binarramerta/freereels-xlmr-sentiment"
+    model_path = "binarramerta/freereels-xlmr-sentiment"
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
     model.eval()
