@@ -42,7 +42,7 @@ if uploaded_file is not None:
         df = pd.read_csv(uploaded_file) if uploaded_file.name.lower().endswith(".csv") else pd.read_excel(uploaded_file)
         st.success(f"File **{uploaded_file.name}** uploaded successfully ({len(df)} rows).")
         with st.expander("View Data Preview"):
-            st.table(df.head(10))
+            st.table(df.head(5))
 
         kolom_teks = st.selectbox("Choose the review text column", options=df.columns)
         if st.button("🚀 Start Sentiment Analysis", type="primary"):
@@ -75,7 +75,7 @@ if "df_hasil_batch" in st.session_state:
     c2.metric("Positive", hitung_sentimen.get("Positive", hitung_sentimen.get("Positif", 0)))
     c3.metric("Neutral", hitung_sentimen.get("Neutral", hitung_sentimen.get("Netral", 0)))
     c4.metric("Negative", hitung_sentimen.get("Negative", hitung_sentimen.get("Negatif", 0)))
-    st.table(df_hasil.head(50))
+    st.table(df_hasil.head(5))
 
     csv_data = df_hasil.to_csv(index=False).encode("utf-8")
     st.download_button(
