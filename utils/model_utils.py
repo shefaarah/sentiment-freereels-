@@ -7,7 +7,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 @st.cache_resource(show_spinner=False)
 def load_model():
-    model_path = Path(__file__).resolve().parent.parent / "saved_xlmr_sentiment"
+    model_path = Path(__file__).resolve().parent.parent / "binarramerta/freereels-xlmr-sentiment"
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
     model.eval()
