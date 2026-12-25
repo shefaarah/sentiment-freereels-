@@ -51,7 +51,10 @@ df = st.session_state.get("hasil_batch")
 if df is None:
     df = st.session_state.get("df_hasil_batch")
 if df is None:
-    st.info("No results yet. Run an analysis on the Batch Prediction page first.")
+    st.markdown(
+        '<div class="dashboard-empty-state">No results yet. Run an analysis on the Batch Prediction page first.</div>',
+        unsafe_allow_html=True,
+    )
     st.stop()
 if df.empty:
     st.warning("Prediction results contain no data.")

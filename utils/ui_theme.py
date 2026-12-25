@@ -85,6 +85,23 @@ p, li, td, th, label { color: var(--ink); }
     stroke: #ffffff !important;
 }
 
+/* Static review tables: no row hover and a consistent burgundy palette. */
+[data-testid="stTable"] table {
+    width: 100%;
+    background: var(--burgundy) !important;
+    color: #ffffff !important;
+}
+[data-testid="stTable"] th,
+[data-testid="stTable"] td,
+[data-testid="stTable"] tbody tr,
+[data-testid="stTable"] tbody tr:hover,
+[data-testid="stTable"] tbody tr:hover td {
+    background: var(--burgundy) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #ffffff55 !important;
+}
+
 [data-testid="stButton"] button {
     min-height: 3.1rem;
     border: 1px solid var(--burgundy) !important;
@@ -122,15 +139,35 @@ p, li, td, th, label { color: var(--ink); }
 }
 
 [data-testid="stExpander"] {
-    background: var(--paper);
-    border: 1px solid #d8cecb;
+    background: var(--paper) !important;
+    border: 1px solid #d8cecb !important;
     border-radius: 5px;
-    box-shadow: 0 5px 18px rgba(77,17,29,0.05);
+    box-shadow: none;
 }
 [data-testid="stExpander"] summary {
-    color: var(--burgundy-dark);
+    background: transparent !important;
+    color: var(--burgundy-dark) !important;
     font-family: Georgia, "Times New Roman", serif;
-    font-weight: 700;
+    font-weight: 400;
+}
+[data-testid="stExpander"]:hover,
+[data-testid="stExpander"]:hover summary,
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] summary:focus,
+[data-testid="stExpander"] summary:focus-visible,
+[data-testid="stExpander"] summary:active {
+    background: var(--paper) !important;
+    border-color: #d8cecb !important;
+    color: var(--burgundy-dark) !important;
+    -webkit-text-fill-color: var(--burgundy-dark) !important;
+    box-shadow: none !important;
+}
+[data-testid="stExpander"] summary:hover *,
+[data-testid="stExpander"] summary:focus *,
+[data-testid="stExpander"] summary:focus-visible *,
+[data-testid="stExpander"] summary:active * {
+    color: var(--burgundy-dark) !important;
+    -webkit-text-fill-color: var(--burgundy-dark) !important;
 }
 [data-testid="stImage"] {
     background: var(--paper);
@@ -192,6 +229,34 @@ hr {
 }
 [data-testid="stAlertContentSuccess"] svg {
     color: var(--burgundy) !important;
+}
+
+/* Error and warning messages use white text across the application. */
+[data-testid="stAlertContentError"],
+[data-testid="stAlertContentError"] *,
+[data-testid="stAlertContentWarning"],
+[data-testid="stAlertContentWarning"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stAlertContentError"] svg,
+[data-testid="stAlertContentWarning"] svg {
+    color: #ffffff !important;
+}
+
+/* Empty-state notification on the visualization dashboard. */
+.dashboard-empty-state {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0.25rem 0;
+    padding: 0.75rem 1rem;
+    background: var(--burgundy) !important;
+    border: 1px solid var(--burgundy) !important;
+    border-radius: 0.5rem;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 /* Primary batch action: burgundy by default, white with black text on hover. */
