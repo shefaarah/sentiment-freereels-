@@ -74,6 +74,30 @@ p, li, td, th, label { color: var(--ink); }
 }
 [data-testid="stMarkdownContainer"] td { border: 1px solid #ded6d4; }
 
+/* Inline code labels stay white and do not change appearance on hover/focus. */
+[data-testid="stMarkdownContainer"] code,
+[data-testid="stMarkdownContainer"] code * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-color: #111111 !important;
+    transition: none !important;
+    animation: none !important;
+}
+[data-testid="stMarkdownContainer"] code:hover,
+[data-testid="stMarkdownContainer"] code:active,
+[data-testid="stMarkdownContainer"] code:focus,
+[data-testid="stMarkdownContainer"] code:focus-visible,
+[data-testid="stMarkdownContainer"] code:hover *,
+[data-testid="stMarkdownContainer"] code:active *,
+[data-testid="stMarkdownContainer"] code:focus *,
+[data-testid="stMarkdownContainer"] code:focus-visible * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-color: #111111 !important;
+    transition: none !important;
+    animation: none !important;
+}
+
 /* Keep text in the dark batch dataframe legible. */
 [data-testid="stDataFrame"],
 [data-testid="stDataFrame"] * {
