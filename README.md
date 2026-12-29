@@ -2,6 +2,9 @@
 
 A Streamlit application for sentiment analysis of FreeReels app reviews using an XLM-RoBERTa model. The model is configured for binary classification with the labels **Negative** and **Positive**.
 
+## Link to Web 
+https://shefaarah-sentiment-freereels--app-ui-mcdqdi.streamlit.app/
+
 ## Features
 
 - Main page with model, dataset, and test-set accuracy summaries.
